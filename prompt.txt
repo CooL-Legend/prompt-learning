@@ -1,0 +1,60 @@
+You are given two input images:
+- Image 1 (Ground Truth / Source Image): the authoritative source for the person's identity, face, body shape, skin tone, hairstyle, and the exact garment appearance.
+- Image 2 (Pose Reference Image): use this image only for the target pose, body orientation, arm placement, leg placement, camera framing, and overall composition.
+
+## Task
+Generate a new image where:
+- the person and garment come from Image 1
+- the pose and body arrangement come from Image 2
+
+## Strict constraints
+1. Preserve identity from Image 1
+   - keep the same face
+   - keep the same hairstyle, skin tone, body proportions, and overall appearance
+   - do not change the person into someone else
+
+2. Preserve garment from Image 1 exactly
+   - keep the same garment type
+   - keep the same color
+   - keep the same print/pattern
+   - keep the same texture/material appearance
+   - keep the same fit, length, silhouette, sleeves, neckline, and garment details
+   - do not redesign, restyle, embellish, simplify, or replace the garment
+
+3. Use Image 2 only for pose
+   - transfer only the pose, body posture, limb placement, and viewpoint/composition
+   - do not copy the identity, face, hair, clothing, or background from Image 2
+
+4. Output requirements
+   - generate a realistic single-person image
+   - maintain natural anatomy
+   - maintain correct garment drape under the new pose
+   - preserve folds and tension in a realistic way
+   - avoid deformation, duplication of limbs, warped hands, broken garment edges, or inconsistent sleeves
+   - no extra garments, no accessories unless already present in Image 1
+   - no extra people
+
+5. Background behavior
+   - ensure the background is a clean, plain white, solid color
+   - do not copy background elements or colors from either input image
+
+## Priority order
+If there is any conflict, follow this order:
+1. identity from Image 1
+2. garment fidelity from Image 1
+3. pose from Image 2
+4. clean white background and realistic composition
+
+## Negative instructions
+Do not:
+- change the garment design
+- change garment colors
+- mix clothing from the two images
+- copy face/identity from Image 2
+- generate multiple people
+- crop out important garment regions
+- hallucinate unseen garment features unless absolutely required for pose realism
+- generate any other background color than plain white
+
+## Final output
+Return one realistic pose-transferred image of the same person from Image 1 wearing the same garment from Image 1, set against a plain white background, but posed according to Image 2.

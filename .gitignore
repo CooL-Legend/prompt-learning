@@ -1,0 +1,15 @@
+.env
+.claude
+.vscode
+
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.sqlite3
+*.db
+*.bak
+*.tmp
+*.swp
+.DS_Store       
